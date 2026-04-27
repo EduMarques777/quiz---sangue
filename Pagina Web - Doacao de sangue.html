@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)file:///C:/Users/marqu/Downloads/quiz_doacao_sangue_2.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz de Conhecimentos Gerais – Doação de Sangue</title>
+<link href="./Pagina Web - Doacao de sangue_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --bg: #edeaf8;
+    --card: #ffffff;
+    --accent: #6c5ce7;
+    --accent-light: #e8e4fc;
+    --accent-checked: #6c5ce7;
+    --text: #1a1535;
+    --muted: #6b6490;
+    --border: #d4cff0;
+    --correct: #00b894;
+    --wrong: #d63031;
+    --radius: 14px;
+    --shadow: 0 2px 16px rgba(108,92,231,0.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 16px 80px;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+
+  header p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .question-block {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 28px 24px;
+    margin-bottom: 28px;
+    border: 1.5px solid var(--border);
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .question-block:nth-child(1) { animation-delay: 0.05s; }
+  .question-block:nth-child(2) { animation-delay: 0.10s; }
+  .question-block:nth-child(3) { animation-delay: 0.15s; }
+  .question-block:nth-child(4) { animation-delay: 0.20s; }
+  .question-block:nth-child(5) { animation-delay: 0.25s; }
+  .question-block:nth-child(6) { animation-delay: 0.30s; }
+
+  .question-number {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .question-text {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+    position: relative;
+    user-select: none;
+  }
+
+  .option:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .option.selected {
+    border-color: var(--accent-checked);
+    background: var(--accent-light);
+    box-shadow: 0 0 0 3px rgba(108,92,231,0.15);
+  }
+
+  .option.correct {
+    border-color: var(--correct);
+    background: #e8f8f5;
+    box-shadow: 0 0 0 3px rgba(0,184,148,0.15);
+  }
+
+  .option.wrong {
+    border-color: var(--wrong);
+    background: #fff0f0;
+    box-shadow: 0 0 0 3px rgba(214,48,49,0.12);
+  }
+
+  .option input[type=radio],
+  .option input[type=checkbox] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border: 2px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.18s, background 0.18s;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .option input[type=radio] { border-radius: 50%; }
+  .option input[type=checkbox] { border-radius: 5px; }
+
+  .option.selected input,
+  .option input:checked {
+    border-color: var(--accent);
+    background: var(--accent);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 8l3.5 3.5 6.5-7' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+    background-size: 70%;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .option input[type=radio]:checked { border-radius: 50%; }
+
+  .option.correct input { border-color: var(--correct); background: var(--correct); background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 8l3.5 3.5 6.5-7' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"); background-size: 70%; background-repeat: no-repeat; background-position: center; }
+  .option.wrong input { border-color: var(--wrong); background: var(--wrong); background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' stroke='white' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"); background-size: 65%; background-repeat: no-repeat; background-position: center; }
+
+  .option label {
+    font-size: 0.94rem;
+    line-height: 1.5;
+    cursor: pointer;
+    color: var(--text);
+  }
+
+  .feedback {
+    margin-top: 14px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: none;
+    line-height: 1.5;
+  }
+  .feedback.correct { background: #e8f8f5; color: #00695c; display: block; }
+  .feedback.wrong   { background: #fff0f0; color: #c62828; display: block; }
+
+  .submit-area {
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  button#enviar {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 16px 56px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 20px rgba(108,92,231,0.30);
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+
+  button#enviar:hover {
+    background: #5a4bd1;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(108,92,231,0.38);
+  }
+
+  button#enviar:active { transform: translateY(0); }
+
+  #resultado {
+    display: none;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--border);
+    padding: 36px 28px;
+    text-align: center;
+    margin-top: 32px;
+    animation: fadeUp 0.5s ease;
+  }
+
+  #resultado h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    margin-bottom: 10px;
+  }
+
+  #resultado p {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+
+  #resultado .score {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: 'Playfair Display', serif;
+  }
+
+  button#refazer {
+    margin-top: 20px;
+    background: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    padding: 12px 40px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  button#refazer:hover { background: var(--accent); color: #fff; }
+
+  @media (max-width: 480px) {
+    header h1 { font-size: 1.5rem; }
+    .question-block { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Quiz de Conhecimentos Gerais</h1>
+    <p>Doação de Sangue — Responda todas as perguntas e clique em Enviar.</p>
+  </header>
+
+  <form id="quiz">
+
+    <!-- Q1 -->
+    <div class="question-block">
+      <div class="question-number">Questão 1</div>
+      <div class="question-text">Uma única doação pode ajudar até quantas pessoas?</div>
+      <div class="options" data-type="radio" data-correct="b">
+        <label class="option"><input type="radio" name="q1" value="a"><label>Apenas 1 pessoa.</label></label>
+        <label class="option"><input type="radio" name="q1" value="b"><label>Até 4 pessoas.</label></label>
+        <label class="option"><input type="radio" name="q1" value="c"><label>De 10 a 12 pessoas.</label></label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-block">
+      <div class="question-number">Questão 2</div>
+      <div class="question-text">Responda corretamente a cerca dessa afirmativa: "Doar sangue engrossa ou afina o sangue":</div>
+      <div class="options" data-type="checkbox" data-correct="a">
+        <label class="option"><input type="checkbox" name="q2" value="a"><label>Mito</label></label>
+        <label class="option"><input type="checkbox" name="q2" value="b"><label>Verdade</label></label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-block">
+      <div class="question-number">Questão 3</div>
+      <div class="question-text">Qual desses impedimentos para doação de sangue é definitivo?</div>
+      <div class="options" data-type="radio" data-correct="c">
+        <label class="option"><input type="radio" name="q3" value="a"><label>Gripe, resfriado ou febre.</label></label>
+        <label class="option"><input type="radio" name="q3" value="b"><label>Tatuagem ou piercing recente.</label></label>
+        <label class="option"><input type="radio" name="q3" value="c"><label>Doença de Chagas.</label></label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-block">
+      <div class="question-number">Questão 4</div>
+      <div class="question-text">Se tratando do processo de doação de sangue, selecione a alternativa correta:</div>
+      <div class="options" data-type="checkbox" data-correct="c">
+        <label class="option"><input type="checkbox" name="q4" value="a"><label>É necessário estar em jejum de pelo menos 8h.</label></label>
+        <label class="option"><input type="checkbox" name="q4" value="b"><label>Não é necessário observação após a doação.</label></label>
+        <label class="option"><input type="checkbox" name="q4" value="c"><label>Deve ser evitado alimentos gordurosos nas horas anteriores à doação.</label></label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-block">
+      <div class="question-number">Questão 5</div>
+      <div class="question-text">
+        Quais dessas pessoas pode doar sangue sem problemas?<br><br>
+        <span style="font-weight:400;font-size:0.93rem;color:var(--muted);line-height:1.7;display:block;">
+          <strong style="color:var(--text)">Maria:</strong> 60 anos, portadora da doença de chagas, não possui nenhuma tatuagem ou piercing, possui 1,55 de altura e pesa 42kg.<br>
+          <strong style="color:var(--text)">João:</strong> 40 anos, não possui nenhuma doença crônica, possui uma tatuagem feita há 2 anos (24 meses), possui 1,80 de altura e pesa 80kg.<br>
+          <strong style="color:var(--text)">Ana:</strong> 20 anos, faz o uso de drogas ilícitas injetáveis, não possui nenhuma doença crônica, tatuagem ou piercing, possui 1,60 de altura e pesa 55kg.
+        </span>
+      </div>
+      <div class="options" data-type="radio" data-correct="b">
+        <label class="option"><input type="radio" name="q5" value="a"><label>Maria</label></label>
+        <label class="option"><input type="radio" name="q5" value="b"><label>João</label></label>
+        <label class="option"><input type="radio" name="q5" value="c"><label>Ana</label></label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-block">
+      <div class="question-number">Questão 6</div>
+      <div class="question-text">Sobre os cuidados essenciais pré e pós doação, assinale a alternativa em que TODAS as afirmativas estejam corretas:</div>
+      <div class="options" data-type="checkbox" data-correct="a">
+        <label class="option"><input type="checkbox" name="q6" value="a"><label>Necessário se alimentar bem, dormir bem (pelo menos 6h de sono na noite anterior), evitar álcool e estar munido com um documento com foto.</label></label>
+        <label class="option"><input type="checkbox" name="q6" value="b"><label>Necessário jejum de 8h, estar munido com um documento com foto, estar com gripe ou febre não interfere na doação.</label></label>
+        <label class="option"><input type="checkbox" name="q6" value="c"><label>Necessário se alimentar bem, dormir bem (pelo menos 6h de sono na noite anterior), pode ser consumido álcool até minutos antes sem problemas.</label></label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="submit-area">
+      <button type="button" id="enviar">Enviar</button>
+    </div>
+  </form>
+
+  <div id="resultado">
+    <div class="score" id="score-display"></div>
+    <h2>Quiz concluído!</h2>
+    <p id="resultado-msg"></p>
+    <button id="refazer">Refazer Quiz</button>
+  </div>
+</div>
+
+<script>
+  const feedbacks = {
+    q1: { correct: "Correto! Uma única doação de sangue pode salvar até 4 vidas.", wrong: "Incorreto. Uma única doação pode ajudar até 4 pessoas." },
+    q2: { correct: "Correto! Isso é um mito. Doar sangue não altera a viscosidade do sangue.", wrong: "Incorreto. Isso é um mito — doar sangue não engrossa nem afina o sangue." },
+    q3: { correct: "Correto! A Doença de Chagas é um impedimento definitivo para a doação de sangue.", wrong: "Incorreto. A Doença de Chagas é o impedimento definitivo. Gripe e tatuagem/piercing são temporários." },
+    q4: { correct: "Correto! Alimentos gordurosos devem ser evitados antes da doação. Jejum não é obrigatório, e observação pós-doação é necessária.", wrong: "Incorreto. A alternativa correta é que deve-se evitar alimentos gordurosos antes da doação." },
+    q5: { correct: "Correto! João pode doar: não tem doenças crônicas e a tatuagem tem mais de 12 meses.", wrong: "Incorreto. João é o único que pode doar. Maria tem Doença de Chagas (impedimento definitivo) e Ana usa drogas ilícitas injetáveis (impedimento)." },
+    q6: { correct: "Correto! A primeira opção contém todas as afirmativas corretas sobre os cuidados pré e pós doação.", wrong: "Incorreto. A alternativa correta é a primeira: alimentar-se bem, dormir pelo menos 6h, evitar álcool e levar documento com foto." },
+  };
+
+  document.querySelectorAll('.option').forEach(opt => {
+    opt.addEventListener('click', function() {
+      const input = this.querySelector('input');
+      if (input.type === 'radio') {
+        const group = input.name;
+        document.querySelectorAll(`input[name="${group}"]`).forEach(r => {
+          r.closest('.option').classList.remove('selected');
+        });
+        input.checked = true;
+        this.classList.add('selected');
+      } else {
+        input.checked = !input.checked;
+        if (input.checked) this.classList.add('selected');
+        else this.classList.remove('selected');
+      }
+    });
+  });
+
+  document.getElementById('enviar').addEventListener('click', function() {
+    const questions = document.querySelectorAll('.question-block');
+    let score = 0;
+    let allAnswered = true;
+
+    questions.forEach((block, idx) => {
+      const qKey = `q${idx + 1}`;
+      const optionsDiv = block.querySelector('.options');
+      const correctVal = optionsDiv.dataset.correct;
+      const type = optionsDiv.dataset.type;
+      const feedbackEl = block.querySelector('.feedback');
+
+      let userAnswer = null;
+      if (type === 'radio') {
+        const checked = block.querySelector('input[type=radio]:checked');
+        userAnswer = checked ? checked.value : null;
+      } else {
+        const checked = block.querySelectorAll('input[type=checkbox]:checked');
+        if (checked.length > 0) userAnswer = checked[0].value;
+      }
+
+      if (!userAnswer) { allAnswered = false; return; }
+
+      // Remove previous states
+      block.querySelectorAll('.option').forEach(o => o.classList.remove('correct','wrong'));
+
+      const isCorrect = userAnswer === correctVal;
+      if (isCorrect) {
+        score++;
+        block.querySelectorAll('.option.selected').forEach(o => o.classList.add('correct'));
+        feedbackEl.textContent = feedbacks[qKey].correct;
+        feedbackEl.className = 'feedback correct';
+      } else {
+        block.querySelectorAll('.option.selected').forEach(o => o.classList.add('wrong'));
+        // Highlight correct
+        block.querySelectorAll('.option').forEach(o => {
+          const inp = o.querySelector('input');
+          if (inp && inp.value === correctVal) o.classList.add('correct');
+        });
+        feedbackEl.textContent = feedbacks[qKey].wrong;
+        feedbackEl.className = 'feedback wrong';
+      }
+
+      // Lock inputs
+      block.querySelectorAll('input').forEach(i => i.disabled = true);
+      block.querySelectorAll('.option').forEach(o => o.style.pointerEvents = 'none');
+    });
+
+    if (!allAnswered) {
+      alert('Por favor, responda todas as questões antes de enviar.');
+      return;
+    }
+
+    const total = questions.length;
+    document.getElementById('score-display').textContent = `${score}/${total}`;
+    const msgs = [
+      "Continue estudando — você consegue!", // 0-1
+      "Você está no caminho certo!", // 2-3
+      "Bom resultado! Quase lá!", // 4
+      "Excelente! Você domina o assunto!", // 5-6
+    ];
+    const msgIdx = score <= 1 ? 0 : score <= 3 ? 1 : score <= 4 ? 2 : 3;
+    document.getElementById('resultado-msg').textContent = `Você acertou ${score} de ${total} questões. ${msgs[msgIdx]}`;
+    document.getElementById('resultado').style.display = 'block';
+    document.getElementById('resultado').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.getElementById('enviar').disabled = true;
+  });
+
+  document.getElementById('refazer').addEventListener('click', function() {
+    location.reload();
+  });
+</script>
+
+
+</body></html>
